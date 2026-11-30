@@ -16,10 +16,11 @@ export async function deletarTarefas(id) {
   }
 }
 
-export async function adicionarTarefaService({ nome, tempo }) {
+export async function adicionarTarefaService({ nome, tempo, descricao }) {
   const tarefa = {
     nome: nome,
     tempo: tempo,
+    descricao: descricao,
   }
 
   const resposta = await fetch(`/tarefas/adicionar`, {

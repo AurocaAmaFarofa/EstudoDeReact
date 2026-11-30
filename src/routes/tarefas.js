@@ -36,7 +36,7 @@ router.delete('/:id', async (req, res) => {
 })
 
 router.post('/adicionar', async (req, res) => {
-  const { nome, tempo } = req.body
+  const { nome, tempo, descricao } = req.body
 
   if (!nome) {
     return res.status(400).json({ erro: 'Tarefa não contém nome.' })
@@ -48,11 +48,11 @@ router.post('/adicionar', async (req, res) => {
 
   try {
     const sql = `
-      INSERT INTO tarefas (nome, tempo)
-      VALUES (?, ?)
+      INSERT INTO tarefas (nome, descricao, tempo)
+      VALUES (?, ?, ?)
     `
 
-    const [resposta] = await conexao.query(sql, [nome, tempo])
+    const [resposta] = await conexao.query(sql, [nome, descricao, tempo])
 
     res.status(201).json({ mensagem: 'Tarefa adicionada.', resposta })
   } catch (error) {

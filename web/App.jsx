@@ -1,11 +1,11 @@
-import Tarefa from './components/Tarefa'
+import TarefasPages from './Pages/TarefasPage'
 import Header from './components/header'
 import Cadastro from './Pages/Cadastro'
 
 function trocarPagina(caminho) {
   switch (caminho) {
     case '/':
-      return <Tarefa />
+      return <TarefasPages />
     case '/cadastro':
       return <Cadastro />
     default:

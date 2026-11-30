@@ -7,9 +7,10 @@ export default function Cadastro() {
     const form = evento.target
     const nome = form.nome.value
     const tempo = Number(form.horas.value)
+    const descricao = form.descricao.value
 
     try {
-      const dados = await adicionarTarefaService({ nome, tempo })
+      const dados = await adicionarTarefaService({ nome, tempo, descricao })
       console.log(dados.mensagem)
       alert('Tarefa inserida.')
       form.reset()
@@ -34,6 +35,20 @@ export default function Cadastro() {
           id="nome"
           type="text"
           placeholder="Estudar..."
+          required
+          className="rounded-lg border border-gray-300 px-3 py-2 text-gray-800 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+        />
+      </div>
+
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="nome" className="text-sm font-medium text-gray-700">
+          Descrição tarefa
+        </label>
+        <input
+          name="descricao"
+          id="descricao"
+          type="text"
+          placeholder="..."
           required
           className="rounded-lg border border-gray-300 px-3 py-2 text-gray-800 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
         />
